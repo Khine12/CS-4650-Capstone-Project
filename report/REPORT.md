@@ -5,9 +5,9 @@
 | Name | Contribution |
 |---|---|
 | Khine Zar Hein | Team lead. Shared cleaning code, MapReduce job, linear and logistic regression, gradient boosting, LightGBM/CatBoost ensemble, K-means clustering, Kaggle submissions, report |
-| Devin Davis | Reviewed the linear regression section (4.3); section 6 paragraph. **TODO: confirm** |
-| Wesley Trinh | Reviewed the logistic regression section (4.2); section 6 paragraph. **TODO: confirm** |
-| Jacqueline Ninh | Reviewed and edited the report; section 6 paragraph. **TODO: confirm** |
+| Devin Davis | Reviewed the linear regression section (4.3); section 6 paragraph |
+| Wesley Trinh | Reviewed the logistic regression section (4.2); section 6 paragraph |
+| Jacqueline Ninh | Reviewed the whole report and suggested layout fixes; section 6 paragraph |
 
 Code and notebooks: https://github.com/Khine12/CS-4650-Capstone-Project
 
@@ -213,14 +213,31 @@ while taking about 25 minutes to train. Tuning logistic regression (C, L1 vs L2)
 that its limit is being linear, not its settings. Clustering gave clear passenger types but overlapping groups
 (silhouette 0.16), and linear regression confirmed that our simple rule for missing arrival delays was reasonable.
 
-**Devin.** **TODO**
+**Devin.** Checking our missing delay rule with linear regression worked out well because it showed that flights
+make up about a fifth of their delay in the air, while also confirming that simply copying departure delay gave a
+lower MAE and saved us from overcomplicating 0.04% of the rows. Using MapReduce and K-means with our main models
+also helped a lot with actually understanding the dataset, since both pointed out that personal travelers stay
+mostly unsatisfied even when they fly Business class or leave good service ratings. On the other hand, trying to
+improve gradient boosting with extra features and tuning didn't really pan out because it slightly lowered our
+validation score, and CatBoost took around 25 minutes to train just to basically tie our faster baseline. The
+clustering also had a pretty low silhouette score of 0.16, which meant the groups overlapped too much to be treated
+as strict segments instead of rough passenger types.
 
-**Wesley.** **TODO**
+**Wesley.** What worked well was using the same cleaned data and the same validation split for every model, which
+kept the comparisons fair. One-hot encoding the ratings helped logistic regression a lot (AUC 0.921 to 0.948). As
+plain numbers, each rating got one straight line effect, so a 0 ("not applicable") was treated as the worst score
+and every step from 1 to 5 counted equally. One-hot encoding gave each rating value its own coefficient, so the
+model could learn that 0 is its own group and that 5 stars matters far more than the steps before it. What did not
+work was tuning logistic regression. Changing C and switching between L1 and L2 moved the AUC by no more than
+0.00003. We assume this is due to the model being limited by being linear, not by its settings. We also did not
+reach the top group on the leaderboard, and the two-hump shape suggests the top teams used something we did not,
+like extra data.
 
-**Jacqueline.** **TODO**
-
-## AI assistance
-
-The code (cleaning module, MapReduce job, notebooks 00–05) and the first draft of this report were written with AI
-assistance (Claude). Khine directed the work, ran every notebook, checked the results and made the Kaggle
-submissions. **TODO:** each teammate adds a line for any AI help on their part. (Check the course policy.)
+**Jacqueline.** What worked well in our project was combining different analytical and machine learning techniques
+to understand passenger satisfaction rather than solely focusing on prediction accuracy. Comparing multiple models
+allowed us to identify which approaches were more effective, with the final ensemble achieving our highest private
+AUC score of 0.95957. However, the relatively small improvement over the baseline showed that increasing model
+complexity did not always lead to significant performance gains. Although our dataset was generated from a real
+airline passenger survey, working with synthetic data may limit how well our findings generalize to actual
+passengers. If we were to expand on this project, it would be interesting to incorporate the original survey data
+and evaluate whether it improves model performance.
