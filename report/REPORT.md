@@ -94,7 +94,7 @@ models' predictions, because AUC only depends on the order of the predictions.
 Accuracy 92.5%, precision 92.7%, recall 90.1%. The model misses more satisfied passengers (6,144) than it wrongly
 flags unsatisfied ones (4,395).
 
-**Strongest features** (permutation importance, `figures/feature_importance_v2.png`): type of travel, inflight wifi,
+**Strongest features** (permutation importance, chart below): type of travel, inflight wifi,
 an average of the digital-service ratings, customer type and online boarding. Online boarding is also the single
 rating most correlated with satisfaction (0.56).
 
@@ -198,8 +198,9 @@ The ensemble moved us up about 670 places. The leaderboard has two humps: a larg
 where we are, and a tall spike at 0.962–0.9625. Almost no team scored in between, which suggests most top teams used
 a technique we did not, for example adding the original (non-synthetic) survey data to training.
 
-Screenshots of our Kaggle submissions page: `figures/kaggle_submissions_2026-11-27.png` and
-`figures/kaggle_submissions_v3_2026-11-27.png`.
+Our Kaggle submissions page, showing both scored late submissions:
+
+![Our Kaggle late submissions (v3 ensemble and v1 gradient boosting)](figures/kaggle_submissions_v3_2026-11-27.png)
 
 ## 6. What worked well, what did not
 

@@ -146,6 +146,9 @@ while i < len(lines):
     m = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
     if m:
         flush()
+        prev = doc.paragraphs[-1] if doc.paragraphs else None
+        if prev is not None and prev.text.rstrip().endswith(":"):   # a lead-in like "...page:" stays with its image
+            prev.paragraph_format.keep_with_next = True
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True
